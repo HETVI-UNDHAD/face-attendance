@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Attendance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='student.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h2>Welcome, {{ student.name }}</h2>
+    <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+  </header>
+
+  <!-- Main Content -->
+  <div class="hero">
+    <table class="attendance-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Time</th>
+          <th>Subject</th>
+          <th>Teacher</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if records %}
+          {% for r in records %}
+          <tr>
+            <td>{{ r.date }}</td>
+            <td class="{% if r.status == 'Absent' %}absent{% endif %}">{{ r.status }}</td>
+            <td>{{ r.time }}</td>
+            <td>{{ r.subject }}</td>
+            <td>{{ r.teacher }}</td>
+            <td>{{ r.remarks }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6">No attendance records found</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

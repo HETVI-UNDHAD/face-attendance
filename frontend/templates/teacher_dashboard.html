@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='teacher.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Teacher Dashboard</h1>
+    <p>
+      <a href="{{ url_for('logout') }}">Logout</a> |
+      <a href="{{ url_for('export_csv') }}?date={{ selected_date }}">Export CSV</a>
+    </p>
+
+    <!-- Date picker form -->
+    <form method="POST" action="{{ url_for('teacher_dashboard') }}" class="date-form">
+      <label for="date">Select Date:</label>
+      <input type="date" id="date" name="date" value="{{ selected_date }}">
+      <button type="submit">View Attendance</button>
+    </form>
+
+    <table class="attendance-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if records %}
+          {% for r in records %}
+          <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.email }}</td>
+            <td class="{% if r.status == 'Absent' %}absent{% endif %}">{{ r.status }}</td>
+            <td>{{ r.date }}</td>
+            <td>{{ r.time }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="5">No attendance records found</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

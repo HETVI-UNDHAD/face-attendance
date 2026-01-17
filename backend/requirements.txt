@@ -1,0 +1,10 @@
+flask
+flask-cors
+opencv-python
+numpy
+scikit-learn
+face-recognition
+pymongo
+sqlalchemy
+pandas
+python-dotenv

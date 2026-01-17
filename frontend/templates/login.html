@@ -1,0 +1,33 @@
+<!-- frontend/templates/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="hero">
+    <h1>Login</h1>
+    <p class="subtitle">Access your account to manage attendance</p>
+
+    {% if error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" class="form-box">
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Password (only for teachers)</label>
+      <input type="password" name="password">
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p><a href="/">Back to Home</a></p>
+    <p>Don’t have an account? <a href="/register">Sign Up</a></p>
+  </div>
+</body>
+</html>
