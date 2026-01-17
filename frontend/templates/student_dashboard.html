@@ -5,6 +5,24 @@
   <title>My Attendance</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='student.css') }}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    #video-container {
+      display: none; /* hidden by default */
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .btn:hover {
+      background-color: #45a049;
+    }
+  </style>
 </head>
 <body>
   <!-- Header -->
@@ -12,6 +30,14 @@
     <h2>Welcome, {{ student.name }}</h2>
     <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
   </header>
+
+  <!-- Button to show video -->
+  <button class="btn" onclick="showVideo()">Start Camera</button>
+
+  <!-- Hidden video feed -->
+  <div id="video-container">
+    <img id="video-feed" src="/video_feed" width="640" height="480">
+  </div>
 
   <!-- Main Content -->
   <div class="hero">
@@ -46,5 +72,11 @@
       </tbody>
     </table>
   </div>
+
+  <script>
+    function showVideo() {
+      document.getElementById("video-container").style.display = "block";
+    }
+  </script>
 </body>
 </html>

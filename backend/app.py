@@ -175,7 +175,6 @@ def student_dashboard():
     records = list(db.attendance.find({"email": user["email"]}, {"_id": 0}))
     record_dict = {r["date"]: r for r in records}
 
-    # ✅ Generate last 7 days (change to full month if needed)
     today = date.today()
     all_dates = [today - timedelta(days=i) for i in range(7)]
 
@@ -185,14 +184,25 @@ def student_dashboard():
         if d_str in record_dict:
             final_records.append(record_dict[d_str])
         else:
-            final_records.append({
-                "date": d_str,
-                "status": "Absent",
-                "time": "-",
-                "subject": "-",
-                "teacher": "-",
-                "remarks": "No record"
-            })
+            # ✅ Don't mark today as Absent
+            if d == today:
+                final_records.append({
+                    "date": d_str,
+                    "status": "Pending Scan",
+                    "time": "-",
+                    "subject": "-",
+                    "teacher": "-",
+                    "remarks": "Scan to mark attendance"
+                })
+            else:
+                final_records.append({
+                    "date": d_str,
+                    "status": "Absent",
+                    "time": "-",
+                    "subject": "-",
+                    "teacher": "-",
+                    "remarks": "No record"
+                })
 
     print("Final records:", final_records)  # Debugging
     return render_template("student_dashboard.html", records=final_records, student=user)

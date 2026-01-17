@@ -4,7 +4,7 @@ import numpy as np
 from werkzeug.security import generate_password_hash
 
 # ----------------------------
-# Connect to MongoDB (direct string)
+# Connect to MongoDB
 # ----------------------------
 client = MongoClient(
     "mongodb+srv://moniii0140_db_user:MySecret123@cluster0.cst0qui.mongodb.net/?appName=Cluster0"
@@ -25,11 +25,6 @@ def get_db():
 # Save user embedding (student or teacher)
 # ----------------------------
 def save_user_embedding(name, embedding, email=None, role="student", password_hash=None):
-    """
-    Save or update a user's face embedding in the users collection.
-    Embedding is stored as a list (MongoDB cannot store numpy arrays).
-    Role can be 'student' or 'teacher'.
-    """
     embedding_list = embedding.tolist() if embedding is not None else []
     update_data = {
         "name": name,
@@ -46,10 +41,6 @@ def save_user_embedding(name, embedding, email=None, role="student", password_ha
 # Create teacher account (with hashed password)
 # ----------------------------
 def create_teacher(name, email, raw_password):
-    """
-    Create or update a teacher account with a hashed password.
-    No face embedding required for teachers.
-    """
     password_hash = generate_password_hash(raw_password)
     update_data = {
         "name": name,
@@ -86,9 +77,9 @@ def update_attendance(email, date_str, status, teacher_email=None, reason=""):
     )
 
 # ----------------------------
-# Get all user embeddings
+# Get all embeddings (for recognition.py)
 # ----------------------------
-def get_all_user_embeddings():
+def get_all_embeddings():
     """
     Fetch all user embeddings from the database.
     Convert stored lists back to numpy arrays for recognition.
@@ -106,10 +97,6 @@ def get_all_user_embeddings():
 # Mark attendance
 # ----------------------------
 def mark_attendance(name, email=None, status="Present", camera_id="classroom_cam_1"):
-    """
-    Mark attendance for a user. Only one entry per user per day.
-    Default status = 'Present'. Teacher can override later.
-    """
     today = datetime.now().strftime("%Y-%m-%d")
     existing = attendance_col.find_one({"email": email, "date": today})
     if not existing:
